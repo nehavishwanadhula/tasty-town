@@ -1,0 +1,127 @@
+
+.drinks-container {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f0fbff;
+}
+
+.drinks-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.drinks-heading h1 {
+  color: #087e9b;
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.drinks-heading p {
+  color: #666;
+  font-size: 16px;
+}
+
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.drinks-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.drinks-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 20px rgba(0, 126, 155, 0.2);
+}
+
+.drinks-image {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.drinks-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drinks-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #087e9b;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.drinks-details {
+  padding: 15px;
+}
+
+.drinks-details h3 {
+  color: #333;
+  margin: 5px 0;
+}
+
+.drinks-details p {
+  color: #888;
+  margin: 8px 0;
+}
+
+.drinks-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.drinks-footer h3 {
+  color: #087e9b;
+  font-size: 20px;
+}
+
+.drinks-footer button {
+  background: #087e9b;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.drinks-footer button:hover {
+  background: #05576b;
+}
+
+@media (max-width: 1000px) {
+  .drinks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .drinks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .drinks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drinks-container {
+    padding: 15px;
+  }
+}

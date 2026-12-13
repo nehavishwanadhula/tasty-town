@@ -1,0 +1,100 @@
+.dessert-container {
+  padding: 30px;
+  min-height: 100vh;
+  background: #fff5fa;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.dessert-container h1 {
+  color: #d63384;
+  font-size: 34px;
+}
+
+.dessert-container > p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.dessert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.dessert-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #ead5df;
+  transition: 0.3s;
+}
+
+.dessert-card:hover {
+  transform: translateY(-6px);
+}
+
+.dessert-image {
+  position: relative;
+}
+
+.dessert-image img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.dessert-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d63384;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+.dessert-details {
+  padding: 12px;
+}
+
+.dessert-details h3 {
+  color: #333;
+}
+
+.dessert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dessert-footer h3 {
+  color: #d63384;
+}
+
+.dessert-footer button {
+  background: #d63384;
+  color: white;
+  border: none;
+  padding: 10px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.dessert-footer button:hover {
+  background: #a61e63;
+}
+
+@media (max-width: 900px) {
+  .dessert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .dessert-grid {
+    grid-template-columns: 1fr;
+  }
+}

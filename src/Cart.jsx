@@ -1,7 +1,10 @@
 
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import "./Cart.css";
+import { toast, ToastContainer } from "react-toastify";
+import { clearCart, decrementCart, incrementCart, removeFromCart } from "./CartSlice";
+import QRCode from "react-qr-code";
 
 function Cart() {
   let cartItems = useSelector((globalState) => globalState.cart);
@@ -15,40 +18,19 @@ function Cart() {
 
   const getQuantity = (item) =>
     quantities[item.id] ?? item.quantity;
-
-  const increment = (item) => {
-    setQuantities({
-      ...quantities,
-      [item.id]: getQuantity(item) + 1
-    });
-  };
-
-  const decrement = (item) => {
-    if (getQuantity(item) > 1) {
-      setQuantities({
-        ...quantities,
-        [item.id]: getQuantity(item) - 1
-      });
-    }
-  };
-
-  const removeItem = (id) => {
-    setRemovedItems([...removedItems, id]);
-  };
-
-  let totalAmount = visibleItems.reduce(
-    (total, item) =>
-      total + item.price * getQuantity(item),
-    0
-  );
+  
+  let totalAmount = visibleItems.reduce( (total, item) => total + item.price * getQuantity(item),0
+);
+  let dispatch = useDispatch();
 
   return (
+    
     <div className="cart-container">
 
-      <div className="cart-heading">
-        <h1>🛒 My Cart Details</h1>
-        <p>Your Favourite Food Is Waiting For You!</p>
-      </div>
+    <ToastContainer position="top-right" autoClose={2000} />  
+    <button onClick={() => {dispatch(clearCart());toast.error(`Cart Clear....!`);}}>  
+                Clear Cart
+              </button>
 
       {visibleItems.length === 0 ? (
         <div className="empty-cart">
@@ -78,56 +60,37 @@ function Cart() {
                   <p>Price: ₹{item.price}</p>
 
                   <div className="quantity-control">
-                    <button onClick={() => decrement(item)}>
-                      −
-                    </button>
+                    <button onClick={() => {dispatch(decrementCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
+                -
+              </button>
 
                     <span>{getQuantity(item)}</span>
 
-                    <button onClick={() => increment(item)}>
-                      +
-                    </button>
+                    <button onClick={() => {dispatch(incrementCart(item));toast.success(`Product ${item.name} added to cart successfully!`);}}>  
+                +
+              </button>
                   </div>
-
                   <h3>
                     Total Price: ₹
                     {item.price * getQuantity(item)}
                   </h3>
                 </div>
-
-                <button
-                  className="remove-btn"
-                  onClick={() => removeItem(item.id)}
-                >
-                  🗑 Remove
-                </button>
-
+                <button onClick={() => {dispatch(removeFromCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
+                Remove
+              </button>
               </div>
             ))}
-
           </div>
-
           <div className="cart-summary">
             <h2>Order Summary</h2>
-
             <h3>
-              Total Items: {
-                visibleItems.reduce(
-                  (total, item) => total + getQuantity(item),
-                  0
-                )
-              }
+              Total Items: {visibleItems.reduce( (total, item) => total + getQuantity(item), 0 )}
             </h3>
-
             <h2>Grand Total: ₹{totalAmount}</h2>
-
-            <button className="checkout-btn">
-              Proceed to Checkout →
-            </button>
+            <QRCode value = {`upi://pay?pa=6303908119@ybl&pn=TastyTown&am=${totalAmount.toFixed(2)}&cu=INR`} />
           </div>
         </>
       )}
-
     </div>
   );
 }
